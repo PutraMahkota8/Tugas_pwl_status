@@ -12,7 +12,7 @@
             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                 {{ __('Add Book') }}
             </h2>
-            <form method="post" action="" enctype="multipart/form-data" class="mt-6 space-y-6">
+            <form method="post" action="{{ route('books.store') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
                 @csrf
                 <div class="max-w-xl">
                     <x-input-label for="title" value="Judul"/>
@@ -44,11 +44,7 @@
                     <x-input-error class="mt-2" :messages="$errors->get('city')" />
                 </div>
     
-                <div class="max-w-xl">
-                    <x-input-label for="quantity" value="Jumlah Buku"/>
-                    <x-text-input id="quantity" type="number" name="quantity" class="mt-1 block w-full" value="{{ old('quantity')}}" required/>
-                    <x-input-error class="mt-2" :messages="$errors->get('quantity')" />
-                </div>
+        
     
                 <div class="max-w-xl">
                     <x-input-label for="bookshelf" value="Kategori Rak Buku"/>
@@ -63,6 +59,22 @@
                         @endforeach
                     </x-select-input>
                 </div>
+
+                <div class="max-w-xl">
+                    <x-input-label for="status" value="Status Buku"/>
+                    <select
+                        id="status"
+                        name="status"
+                        class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full">
+
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Dipinjam">Dipinjam</option>
+                        <option value="Rusak">Rusak</option>
+                        <option value="Hilang">Hilang</option>
+                        <option value="Maintenance">Maintenance</option>
+
+                    </select>
+                </div>
     
                 <div class="max-w-xl">
                     <x-input-label for="cover" value="Halaman Sampul Depan"/>
@@ -70,7 +82,7 @@
                     <x-input-error class="mt-2" :messages="$errors->get('cover')" />
                 </div>
                                     
-                <x-secondary-button tag="a" href="{{ route('book.index')}}">Cancel</x-secondary-button>
+                <x-secondary-button tag="a" href="{{ route('books.index')}}">Cancel</x-secondary-button>
                 <x-primary-button name="save_and_create" value="true">Save & Create Another</x-primary-button>
                 <x-primary-button name="save" value="true">Save</x-primary-button>
             </form>

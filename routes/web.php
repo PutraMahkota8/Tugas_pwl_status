@@ -1,6 +1,6 @@
 <?php
 
-use App\http\Controllers\BookController;
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,9 +19,17 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/book', [BookController::class, 'index'])->name('book.index');
-    Route::get('/book/create', [BookController::class, 'create'])->name('book.create');
+    Route::get('/books', [BookController::class, 'index'])->name('books.index');
+    Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
+    Route::get('/books/print', [BookController::class, 'print'])->name('print-pdf');
+    Route::get('/books/export', [BookController::class, 'export'])->name('books.export');
+    Route::post('/books/store', [BookController::class, 'store'])->name('books.store');
+    Route::post('/books/import', [BookController::class, 'import'])->name('books.import');
+    Route::get('/books/{id}', [BookController::class, 'show'])->name('books.show');
+    Route::patch('/books/{id}/update', [BookController::class, 'update'])->name('books.update');
+    
 });
+
 
 
 require __DIR__.'/auth.php';

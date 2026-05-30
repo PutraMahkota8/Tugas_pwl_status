@@ -21,6 +21,16 @@ return new class extends Migration
             $table->string('cover');
             $table->foreignId('bookshelf_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
 
+         
+
+            $table->enum('status', [
+                'Tersedia',
+                'Dipinjam',
+                'Rusak',
+                'Hilang',
+                'Maintenance'
+            ])->default('Tersedia');
+
             $table->timestamps();
         });
     }
